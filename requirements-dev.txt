@@ -1,3 +1,5 @@
+# The last release for Python 3.10, the oldest version the bridge supports; 6.169.0 on need 3.11.
+hypothesis==6.168.5
 pip-audit==2.10.1
 pytest==9.2.0
 responses==0.26.3
