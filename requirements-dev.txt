@@ -1,3 +1,4 @@
+pip-audit==2.10.1
 pytest==9.2.0
 responses==0.26.3
 ruff==0.17.6
