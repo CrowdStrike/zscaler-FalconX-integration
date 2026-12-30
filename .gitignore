@@ -7,3 +7,4 @@ logs/rejected_log/*.log
 *__pycache__*
 *config.ini*
 state/
+.hypothesis/
