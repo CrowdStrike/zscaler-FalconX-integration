@@ -34,6 +34,28 @@ jobs:
       - name: Lint
         run: ruff check --output-format github
 
+  audit:
+    name: audit (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      # pip-audit from requirements-dev.txt, so CI and a local run use one version.
+      - name: Install pip-audit
+        run: python -m pip install "$(grep '^pip-audit==' requirements-dev.txt)"
+      # Fails the PR that introduces a dependency with a known vulnerability, rather
+      # than waiting for Dependabot's weekly pass. Checks the pins as written, with
+      # nothing installed. --strict also fails on a pin pip-audit cannot resolve.
+      - name: Audit the pinned dependencies
+        run: pip-audit -r requirements.txt -r requirements-dev.txt --strict --progress-spinner off
+
   pytest:
     name: pytest (Python ${{ matrix.python-version }}${{ matrix.suffix }})
     runs-on: ${{ matrix.os }}
