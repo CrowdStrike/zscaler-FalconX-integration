@@ -507,7 +507,7 @@ def get_status(token):
     changes (an API client's to the legacy admin, and the other way round).
     """
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               **auth_header(token)}
+               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2', **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/status", headers, token)
     response.raise_for_status()
     return (response.json() or {}).get('status'), token
@@ -521,7 +521,7 @@ def get_remaining_quota(token):
     like any other call.
     """
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               **auth_header(token)}
+               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2', **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/urlCategories/urlQuota", headers, token)
     if not response.ok:
         logging.warning(f"[Zscaler API] Could not read the URL quota (HTTP {response.status_code}).")
@@ -642,6 +642,7 @@ def look_up_indicators(indicators, token):
     url =  f"{auth.zia_api_base}/urlLookup"
     headers = {'content-type': "application/json",
                'cache-control': "no-cache",
+               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2',
                **auth_header(token)}
     chunks = split_indicators(to_check)
     print(f"{'='*20}Zscaler API URL Lookup{'='*20}")
