@@ -15,6 +15,7 @@ from typing import Any, Callable, Mapping, Optional, TypeVar
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
+from util.version import __version__
 
 # Placeholder written in place of any sensitive value.
 REDACTED = "[REDACTED]"
@@ -216,7 +217,7 @@ def start_log():
             logging.StreamHandler()
         ]
     )
-    logging.info(f"Log utility started. Writing to ./{file}")
+    logging.info(f"Intel Bridge {__version__}. Log utility started. Writing to ./{file}")
     return logging
 
 def convert(seconds):

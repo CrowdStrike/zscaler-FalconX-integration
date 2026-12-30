@@ -51,7 +51,7 @@ def test_follows_next_page(falcon_api):
     assert params(second.request.url) == params(NEXT_PAGE)  # sent as the API returned it
     for call in (first, second):
         assert call.request.headers["Authorization"] == "Bearer tok"
-        assert call.request.headers["User-Agent"] == "zscaler-falcon-intel-bridge-v2.2"
+        assert call.request.headers["User-Agent"] == auth.USER_AGENT
         assert call.request.req_kwargs["timeout"] == auth.http_settings.timeout
 
 
