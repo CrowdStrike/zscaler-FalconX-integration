@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 import auth.auth as auth
 from auth.auth import auth_header, keep_headers, zs_auth, zs_logout
 from zscaler import lookup_cache, run_state
+from util.version import USER_AGENT
 from util.util import (ConfigError, config_flag, increment, load_http_settings, log_http_error,
                        retry_after_seconds, wait_before_retry, whole_number, write_data, write_rejected)
 
@@ -164,7 +165,7 @@ def _send_once(method, path, token, write=False, **kwargs):
     url = f"{auth.zia_api_base}{path}"
     _refuse_writes_if_read_only(method, url)
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2', **auth_header(token)}
+               'User-Agent': USER_AGENT, **auth_header(token)}
     try:
         response = requests.request(method, url, headers=headers, allow_redirects=False, auth=keep_headers,
                                     timeout=http_settings.timeout, **kwargs)
@@ -348,7 +349,7 @@ def validate_category(token, create=True):
     logging.info(f"Confirming URL category {zs_url_category} exists")
     headers = {'content-type': 'application/json',
                'cache-control': 'no-cache',
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/urlCategories/lite", headers, token)
     try:
@@ -382,7 +383,7 @@ def validate_category(token, create=True):
 def read_category(token, category_id):
     """The category's current content ({'urls', 'dbCategorizedUrls', 'has_seed'}) and the current token."""
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/urlCategories/{category_id}", headers, token)
     try:
@@ -403,7 +404,7 @@ VOLATILE_FIELDS = frozenset({'urls', 'lastUpdated', 'editedBy', 'customUrlsCount
 def read_category_object(token, category_id):
     """The category as GET /urlCategories/{id} returns it, every field, and the current token."""
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/urlCategories/{category_id}", headers, token)
     response.raise_for_status()
@@ -507,7 +508,7 @@ def get_status(token):
     changes (an API client's to the legacy admin, and the other way round).
     """
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2', **auth_header(token)}
+               'User-Agent': USER_AGENT, **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/status", headers, token)
     response.raise_for_status()
     return (response.json() or {}).get('status'), token
@@ -521,7 +522,7 @@ def get_remaining_quota(token):
     like any other call.
     """
     headers = {'content-type': 'application/json', 'cache-control': 'no-cache',
-               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2', **auth_header(token)}
+               'User-Agent': USER_AGENT, **auth_header(token)}
     response, token = _send("GET", f"{auth.zia_api_base}/urlCategories/urlQuota", headers, token)
     if not response.ok:
         logging.warning(f"[Zscaler API] Could not read the URL quota (HTTP {response.status_code}).")
@@ -543,7 +544,7 @@ def create_catagory(token):
     url = f"{auth.zia_api_base}/urlCategories"
     headers = {'content-type': "application/json",
                'cache-control': "no-cache",
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     # No "id": ZIA assigns it, and rejects an integer id with
     # 400 "Request body is invalid." (issue #40).
@@ -642,7 +643,7 @@ def look_up_indicators(indicators, token):
     url =  f"{auth.zia_api_base}/urlLookup"
     headers = {'content-type': "application/json",
                'cache-control': "no-cache",
-               'User-Agent': 'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     chunks = split_indicators(to_check)
     print(f"{'='*20}Zscaler API URL Lookup{'='*20}")
@@ -693,7 +694,7 @@ def push_indicators(token, category, indicators, deleted):
     url = f"{auth.zia_api_base}/urlCategories/{category}?action={action}"
     headers = {'content-type': "application/json",
                'cache-control': "no-cache",
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     progress = [0, 0, math.ceil(len(indicators['urls']) / PUT_CHUNK_SIZE), "Posting URLs in indicator chunk"]
     print(f"{'='*22 if deleted else '='*22}"
@@ -897,7 +898,7 @@ def save_changes(token, logout=True):
     save_url = f"{auth.zia_api_base}/status/activate"
     headers = {'content-type': "application/json",
                'cache-control': "no-cache",
-               'User-Agent' :'Zscaler-FalconX-Intel-Bridge-v2',
+               'User-Agent': USER_AGENT,
                **auth_header(token)}
     status_response, token = _send("GET", status_url, headers, token)
     try:

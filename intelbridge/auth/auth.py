@@ -20,6 +20,7 @@ import time
 import json
 from urllib.parse import urlsplit
 from util.util import ConfigError, load_http_settings, log_http_error, masked, retry_after_seconds, wait_before_retry
+from util.version import USER_AGENT
 from falconpy import APIHarness
 
 
@@ -37,7 +38,6 @@ AUTH_METHODS = ("legacy", "zidentity")
 ZIDENTITY_SECTION = "ZIDENTITY"
 # The audience a ZIdentity token needs for the OneAPI gateway.
 ONEAPI_AUDIENCE = "https://api.zscaler.com"
-USER_AGENT = "Zscaler-FalconX-Intel-Bridge-v2"
 # A vanity domain is one DNS label: it goes into a host name.
 _LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$", re.IGNORECASE | re.ASCII)
 # ZIdentity clouds whose addresses the bridge derives from the vanity domain. For
@@ -198,7 +198,7 @@ def cs_auth():
     # token = response.json()["access_token"]
 
     falcon = APIHarness(client_id=cs_client, client_secret=cs_secret,
-                        base_url=cs_base_url, user_agent="zscaler-falcon-intel-bridge-v2.2",
+                        base_url=cs_base_url, user_agent=USER_AGENT,
                         timeout=http_settings.timeout)
 
     return falcon
