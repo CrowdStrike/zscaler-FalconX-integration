@@ -8,3 +8,6 @@ logs/rejected_log/*.log
 *config.ini*
 state/
 .hypothesis/
+.coverage
+coverage.xml
+htmlcov/

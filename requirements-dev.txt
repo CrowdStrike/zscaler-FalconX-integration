@@ -1,6 +1,9 @@
 # The last release for Python 3.10, the oldest version the bridge supports; 6.169.0 on need 3.11.
 hypothesis==6.168.5
+# The last release for Python 3.10; 7.17.0 on need 3.11. Pulled in by pytest-cov.
+coverage==7.16.2
 pip-audit==2.10.1
 pytest==9.2.0
+pytest-cov==7.1.0
 responses==0.26.3
 ruff==0.17.6
