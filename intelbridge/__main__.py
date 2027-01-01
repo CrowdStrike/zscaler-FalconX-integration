@@ -1,6 +1,6 @@
 """
 __main__.py
-Method for starting inte bridge when started as a module
+Method for starting intel bridge when started as a module
 """
 
 import sys

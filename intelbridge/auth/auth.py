@@ -52,7 +52,7 @@ def cs_auth():
 def obfuscateApiKey(now):
     """Helper function for Zscaler's fancy auth method
     now - current datetime
-    retuns: Zscaler API Auth key (for generating token)
+    returns: Zscaler API Auth key (for generating token)
     """
     seed = zs_api_key
     n = str(now)[-6:]
