@@ -57,15 +57,15 @@ def get_indicators(falcon, deleted):
 
 def filter(prepared, rejected, i):
     """Helper function for prepare_indicators,
-    filters out or transforms malformed indicators that cant be indgested to Zscaler API
+    filters out or transforms malformed indicators that can't be ingested by Zscaler API
     prepared - list to append prepared indicators to
     i - indicator index
-    returns: a lsit of formatted URLs ready for Zscaler API ingestion
+    returns: a list of formatted URLs ready for Zscaler API ingestion
     """
     # prefix_regex - regex for removing URL type prefixes
     # http_regex - regex for removing protocol prefix from URL
     # final_regex - regex that confirms Zscaler API can handle the URL string
-    # a_file - boolean that says weather or not this URL is a file
+    # a_file - boolean that says whether or not this URL is a file
     file_regex = r"^url_file:"
     prefix_regex = r'^.*?_'
     http_regex = r"(?<=//).*"

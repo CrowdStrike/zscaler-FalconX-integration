@@ -90,7 +90,7 @@ class IntelBridge():
         zs_token - Zscaler API Auth token
         category - Name of Zscaler custom URL category from config.ini
         deleted - Boolean for pulling new or deleted indicators
-        loop - Iteration numberå
+        loop - Iteration number
         returns: switched deleted and new iteration number
         """
         logging.info(f"Starting Pull/Prepare/Push Loop # {loop} "
